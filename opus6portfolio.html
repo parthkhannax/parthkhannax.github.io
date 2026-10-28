@@ -3471,6 +3471,23 @@
                 gap: 6px;
             }
         }
+    
+        /* ═══ BOOK A CALL (Cal.com inline embed) ═══ */
+        .book-section { padding: 100px 0 40px; scroll-margin-top: 80px; }
+        .book-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+        .book-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-primary); letter-spacing: -1px; margin-bottom: 10px; }
+        .book-sub { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; max-width: 560px; }
+        .book-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+        .book-chip { font-size: 0.75rem; letter-spacing: 0.3px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; background: var(--bg-card); }
+        .book-chip strong { color: var(--accent); font-weight: 600; }
+        .book-frame { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-height: 620px; position: relative; }
+        .book-frame #pk-cal { width: 100%; overflow: auto; }
+        .book-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 0.85rem; pointer-events: none; }
+        .book-frame.ready { min-height: 0; }
+        .book-frame.ready .book-loading { display: none; }
+        .book-fallback { margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary); }
+        .book-fallback a { color: var(--accent); }
+        @media (max-width: 640px) { .book-section { padding: 64px 0 24px; } }
     </style>
 </head>
 
@@ -3493,7 +3510,7 @@
                     <div class="cmd-item-icon">&#128222;</div>
                     <div class="cmd-item-text">
                         <div class="cmd-item-label">Book a Call</div>
-                        <div class="cmd-item-desc">Schedule a 30-min catchup on Calendly</div>
+                        <div class="cmd-item-desc">Schedule a 30-min catchup on Cal.com</div>
                     </div>
                 </li>
                 <li class="cmd-item" data-action="newsletter">
@@ -3550,7 +3567,7 @@
             <div class="nav-right">
                 <div class="visitor-chip" id="visitorChip"><span class="visitor-dot"></span><span
                         id="visitorCount">Visitors 237</span></div>
-                <a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank"
+                <a href="#book"
                     class="nav-cta">Book Call</a>
                 <button class="kbd-hint" id="cmdTrigger" aria-label="Open command palette">
                     <span>&#8984;K</span>
@@ -3566,7 +3583,7 @@
     </nav>
     <div class="cmd-tooltip" id="cmdTooltip">Press <kbd>&#8984;K</kbd> to navigate anywhere</div>
     <ul class="mobile-menu" id="mobileMenu">
-        <li><a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank">Book Call</a></li>
+        <li><a href="#book">Book Call</a></li>
         <li><a href="#thesis">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#wins">Achievements</a></li>
@@ -3600,8 +3617,8 @@
                     <div class="hero-ctas">
                         <button class="btn btn-primary" id="heroLetsTalk">Say Hi</button>
                         <button class="btn btn-outline" id="heroResume" type="button">View Resume &#128196;</button>
-                        <a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank"
-                            class="btn btn-outline">Book 20-Min Call</a>
+                        <a href="#book"
+                            class="btn btn-outline">Book 30-Min Call</a>
                         <a href="proof-of-work.html" target="_blank" class="btn btn-outline">Proof of Work</a>
                     </div>
                     <div class="hero-socials">
@@ -4168,7 +4185,7 @@
             <div style="text-align:center;margin-top:32px;" class="reveal">
                 <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Interested in what this
                     kind of rigor looks like applied to your portfolio?</p>
-                <a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank"
+                <a href="#book"
                     class="btn btn-primary">Book a Call</a>
             </div>
         </div>
@@ -4354,7 +4371,7 @@
                         <li>Asset-allocation and thesis calibration support</li>
                         <li>Decision memos with actionable next steps</li>
                     </ul>
-                    <a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank"
+                    <a href="#book"
                         class="btn btn-primary service-cta">Discuss Research Collaboration</a>
                 </article>
                 <article class="service-card">
@@ -4387,6 +4404,28 @@
         </div>
     </section>
 
+    <!-- ═══════════ BOOK A CALL (Cal.com inline embed) ═══════════ -->
+    <section class="book-section" id="book">
+        <div class="container">
+            <div class="book-head reveal">
+                <div>
+                    <div class="divider"></div>
+                    <h2 class="book-title">Pick a time that works.</h2>
+                    <p class="book-sub">30 minutes, straight onto my calendar. You'll get a video link and an invite as soon as you book.</p>
+                </div>
+                <div class="book-meta">
+                    <span class="book-chip"><strong>30 min</strong> · video call</span>
+                    <span class="book-chip"><strong>Wed–Sat</strong> · 12–5 PM IST</span>
+                </div>
+            </div>
+            <div class="book-frame" id="bookFrame">
+                <div class="book-loading">Loading calendar…</div>
+                <div id="pk-cal"></div>
+            </div>
+            <p class="book-fallback">Calendar not loading? <a href="https://cal.com/parth-khanna-1/30min" target="_blank" rel="noopener">Book on Cal.com &nearr;</a></p>
+        </div>
+    </section>
+
     <!-- ═══════════ CTA + EMAIL FORM ═══════════ -->
     <section class="cta-section" id="connect">
         <div class="container">
@@ -4397,7 +4436,7 @@
                     <p class="cta-subtitle">Whether it's venture capital, investment research, startup advisory, or
                         growth strategy — I'm always open to meaningful conversations.</p>
                     <div class="cta-links">
-                        <a href="https://calendly.com/parthbusinessofficialid/catchup-with-parth" target="_blank"
+                        <a href="#book"
                             class="btn btn-primary">Book a Call</a>
                         <a href="https://www.linkedin.com/in/parthkhanna1/" target="_blank"
                             class="btn btn-outline">LinkedIn</a>
@@ -4811,7 +4850,7 @@
 
             var actions = {
                 resume: 'inline:resume',
-                call: 'https://calendly.com/parthbusinessofficialid/catchup-with-parth',
+                call: '#book',
                 newsletter: 'inline:nlReader',
                 email: 'mailto:parth@proflexfinance.com',
                 linkedin: 'https://www.linkedin.com/in/parthkhanna1/',
@@ -4856,6 +4895,10 @@
                         } else if (actions[action] === 'inline:resume') {
                             closePalette();
                             openResume();
+                        } else if (actions[action].charAt(0) === '#') {
+                            closePalette();
+                            var bookTarget = document.querySelector(actions[action]);
+                            if (bookTarget) bookTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         } else if (action === 'email') {
                             window.location.href = actions[action];
                         } else {
@@ -5326,6 +5369,40 @@
         })();
     </script>
 
+
+    <!-- Cal.com inline embed: loads when the booking section nears the viewport, follows the site theme -->
+    <script>
+    (function () {
+        var started = false, frame = document.getElementById('bookFrame');
+        if (!frame) return;
+        function theme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+        // Paint the calendar in the page's own card colour so it reads as part of the site
+        function vars() {
+            var cs = getComputedStyle(frame), bg = cs.backgroundColor, bd = cs.borderTopColor, t = theme(), out = {};
+            out[t] = { 'cal-brand': t === 'light' ? '#96783f' : '#b8965a', 'cal-bg': bg, 'cal-bg-muted': bg, 'cal-border-booker': bd, 'cal-border-subtle': bd };
+            return out;
+        }
+        function start() {
+            if (started) return; started = true;
+            (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+            Cal('init', 'pk', { origin: 'https://app.cal.com' });
+            Cal.ns.pk('inline', { elementOrSelector: '#pk-cal', calLink: 'parth-khanna-1/30min', config: { layout: 'month_view', theme: theme(), hideEventTypeDetails: 'true' } });
+            Cal.ns.pk('ui', { theme: theme(), layout: 'month_view', hideEventTypeDetails: true, cssVarsPerTheme: vars() });
+            Cal.ns.pk('on', { action: 'linkReady', callback: function () { frame.classList.add('ready'); } });
+            new MutationObserver(function () { setTimeout(function () { Cal.ns.pk('ui', { theme: theme(), cssVarsPerTheme: vars() }); }, 50); })
+                .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });
+            io.observe(frame);
+        } else start();
+        // "Book a Call" links jump here and load the calendar right away
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href="#book"]');
+            if (a) start();
+        });
+    })();
+    </script>
 </body>
 
 </html>
